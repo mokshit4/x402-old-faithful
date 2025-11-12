@@ -22,6 +22,12 @@ export default function Home() {
             >
               Access Expensive Content 💰
             </Link>
+            <Link
+              href="/console"
+              className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            >
+              Open RPC Console ⚙️
+            </Link>
           </div>
         </div>
       </main>

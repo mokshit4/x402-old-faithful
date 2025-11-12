@@ -1,0 +1,22 @@
+version: 1
+epoch: 800
+data:
+  car:
+    # Option 1 (recommended): keep using remote CAR over HTTPS
+    uri: https://files.old-faithful.net/800/epoch-800.car
+  filecoin:
+    enable: true
+
+indexes:
+  cid_to_offset_and_size:
+    uri: file://./of-data/800/epoch-800-bafyreihbskxs2lpeheihm2plzlf7vo6gguczmnb7xntm2qf2tkpowc5do4-mainnet-cid-to-offset-and-size.index
+  slot_to_cid:
+    uri: file://./of-data/800/epoch-800-bafyreihbskxs2lpeheihm2plzlf7vo6gguczmnb7xntm2qf2tkpowc5do4-mainnet-slot-to-cid.index
+  slot_to_blocktime:
+    uri: file://./of-data/800/epoch-800-bafyreihbskxs2lpeheihm2plzlf7vo6gguczmnb7xntm2qf2tkpowc5do4-mainnet-slot-to-blocktime.index
+  sig_to_cid:
+    uri: file://./of-data/800/epoch-800-bafyreihbskxs2lpeheihm2plzlf7vo6gguczmnb7xntm2qf2tkpowc5do4-mainnet-sig-to-cid.index
+  sig_exists:
+    uri: file://./of-data/800/epoch-800-bafyreihbskxs2lpeheihm2plzlf7vo6gguczmnb7xntm2qf2tkpowc5do4-mainnet-sig-exists.index
+
+

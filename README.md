@@ -190,7 +190,7 @@ The template uses sensible defaults, but you can customize by creating a `.env.l
 
 ```bash
 # Your Solana wallet address (where payments go)
-NEXT_PUBLIC_WALLET_ADDRESS=your_solana_address_here
+NEXT_PUBLIC_RECEIVER_ADDRESS=your_solana_address_here
 
 # Network (solana-devnet or solana-mainnet-beta)
 NEXT_PUBLIC_NETWORK=solana-devnet
@@ -200,6 +200,16 @@ NEXT_PUBLIC_CDP_CLIENT_KEY=your_client_key_here
 
 # Facilitator URL (service that verifies payments)
 NEXT_PUBLIC_FACILITATOR_URL=https://x402.org/facilitator
+
+# RPC gating and prepaid-pass settings (used by /api/rpc and /api/rpc/batch)
+# Price values are in USD
+PRICE_SIMPLE=0.01
+PRICE_HEAVY=0.05
+SESSION_MAX_CALLS=5
+
+# Prepaid pass configuration
+PASS_PRICE=0.10
+PASS_CREDITS=20
 ```
 
 ### Customizing Routes and Prices

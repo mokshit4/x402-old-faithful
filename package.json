@@ -4,7 +4,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "faithful:epoch800": "bash scripts/run-faithful-epoch-800.sh",
+    "faithful:fetch:epoch800": "bash scripts/fetch-epoch-800-indexes.sh",
+    "faithful:epoch800:local": "FAITHFUL_CFG=epoch-800-local.yml bash scripts/run-faithful-epoch-800.sh"
   },
   "version": "0.1.0",
   "private": true,
