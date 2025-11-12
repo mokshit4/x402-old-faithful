@@ -1,4 +1,62 @@
-# X402 Next.js Solana Template
+# X402 + Old Faithful (Solana History) – Hackathon Quickstart
+
+This repo demonstrates integrating x402 payments (paywall and prepaid pass) with Triton’s Old Faithful JSON‑RPC so users can pay per call or buy a pass to query Solana history.
+
+## TL;DR – Demo Steps
+
+1) Prereqs
+- Node 18+, Yarn
+- A Solana devnet wallet address (receiver of payments)
+- Coinbase Pay client key (for paywall UI)
+- Old Faithful binary:
+  - Download from `rpcpool/yellowstone-faithful` Releases (choose macOS darwin‑arm64 or darwin‑amd64), rename to `faithful-cli`, place it in the repo root, then:
+    - `chmod +x ./faithful-cli`
+  - Releases and docs: [rpcpool/yellowstone-faithful](https://github.com/rpcpool/yellowstone-faithful?ref=blog.triton.one)
+  - Background/guide: [Old Faithful and the x402 Hackathon](https://blog.triton.one/old-faithful-and-the-x402-hackathon/)
+
+2) Configure env
+```bash
+cp env.example .env.local
+# edit .env.local:
+# - NEXT_PUBLIC_RECEIVER_ADDRESS=<your devnet wallet>
+# - NEXT_PUBLIC_CDP_CLIENT_KEY=<your coinbase client key>
+# - PASS_SECRET=<random-strong-string>
+# Leave OLD_FAITHFUL_URL=http://localhost:8000
+```
+
+3) Start Old Faithful (epoch 800)
+```bash
+yarn faithful:epoch800
+# Or use Filecoin-fetched local indexes:
+# yarn faithful:fetch:epoch800
+# yarn faithful:epoch800:local
+```
+
+4) Run the app
+```bash
+yarn
+yarn dev
+open http://localhost:3000/console
+```
+
+5) Demo flow
+- Click “Buy Pass ($0.10)”, approve; paywall tab auto‑closes. “Remaining credits” updates.
+- Single JSON‑RPC:
+```json
+{"jsonrpc":"2.0","id":1,"method":"getBlock","params":[345601001,{"transactionDetails":"signatures"}]}
+```
+- Copy a transaction signature, then Batch JSON‑RPC:
+```json
+[
+  {"jsonrpc":"2.0","id":"a","method":"getTransaction","params":["<txSig>"]},
+  {"jsonrpc":"2.0","id":"b","method":"getSignaturesForAddress","params":["<address>",{"limit":50}]}
+]
+```
+Note: We “fan‑out” batches to Old Faithful as individual calls for compatibility; your batch result is an array preserving order and ids.
+
+---
+
+# X402 Next.js Solana Template (original docs)
 
 **A simple Next.js starter template with X402 payment protocol integration for Solana.**
 
